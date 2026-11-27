@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Sonsonate Grill — Salvadoran Kitchen on Western Ave, Los Angeles</title>
+    <meta name="description" content="Sonsonate Grill — handmade pupusas, sopas, mariscos and parrilladas at 5011 S Western Ave, Los Angeles. Order here for pickup." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="wordmark" href="#top">Sonsonate Grill<small>Cocina Salvadoreña</small></a>
+        <nav class="topnav" aria-label="Sections">
+          <a href="#de-la-casa">De la casa</a>
+          <a href="#menu">Menú</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#visitanos">Visítanos</a>
+        </nav>
+        <div class="top-actions">
+          <button class="icon-btn" id="myOrdersBtn" type="button" aria-label="My Orders">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l1.5 4.5H4.5L6 3Z"/><path d="M4.5 7.5 5.6 20a1.5 1.5 0 0 0 1.5 1.4h9.8a1.5 1.5 0 0 0 1.5-1.4L19.5 7.5"/><path d="M9 11.5a3 3 0 0 0 6 0"/></svg>
+            <span>My Orders</span>
+          </button>
+          <button class="icon-btn" id="cartBtn" type="button" aria-label="Open cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/><path d="M3 3h2.2l2.3 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>
+            <span>Cart</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-in">
+          <div>
+            <p class="hero-kicker">Cocina salvadoreña · South Los Angeles</p>
+            <h1>Handmade pupusas, <em>hot off the comal</em></h1>
+            <p class="hero-sub">The cooking of Sonsonate, El Salvador, served on Western Avenue — pupusas pressed to order, deep sopas, mariscos and parrilladas for the whole table.</p>
+            <div class="rating-row">
+              <span class="stars" aria-hidden="true">★★★★☆</span>
+              <span><b>4.0 on Google</b> · about 2,100 reviews</span>
+            </div>
+            <div class="hero-ctas">
+              <a class="btn btn-accent" href="#menu">Order for pickup</a>
+              <a class="btn btn-ghost" href="tel:+13232967470">Call (323) 296-7470</a>
+            </div>
+          </div>
+          <div class="hero-stage">
+            <div class="comal-frame">
+              <canvas id="gl" aria-label="A pupusa turning slowly on a hot comal"></canvas>
+              <img class="hero-photo-fallback" id="heroFallback" src="assets/pupusas.jpg" alt="Pupusas served with curtido and salsa" />
+            </div>
+            <p class="stage-caption"><b>La revuelta</b> — pork, beans and cheese. Drag to turn the comal.</p>
+          </div>
+        </div>
+        <div class="hero-strip">
+          <div class="wrap hero-strip-in">
+            <span><b>Find us:</b> 5011 S Western Ave, Los Angeles, CA 90062</span>
+            <span><b>Order ahead:</b> <a href="tel:+13232967470">(323) 296-7470</a></span>
+            <span><b>Pickup</b> at the counter</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED -->
+      <section id="de-la-casa">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="comal-mark"><i></i><span>De la casa</span></div>
+            <h2>The plates the neighborhood orders</h2>
+            <p>The most-ordered dishes from the kitchen, with the same prices as the restaurant's own Uber Eats listing.</p>
+          </div>
+          <div class="cards" id="featuredCards"></div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section id="menu">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="comal-mark"><i></i><span>Menú completo</span></div>
+            <h2>Everything from the kitchen</h2>
+            <p>Add what you like, tell us your name, and pick it up at the counter. Pupusas come with curtido and salsa.</p>
+          </div>
+          <div class="menu-nav" id="menuNav" role="group" aria-label="Menu categories"></div>
+          <div id="menuCats"></div>
+        </div>
+      </section>
+
+      <!-- STORY -->
+      <section id="nosotros">
+        <div class="wrap">
+          <div class="story">
+            <img src="assets/pupusas-plate.jpg" alt="Pupusas with curtido slaw and tomato salsa on a plate" loading="lazy" />
+            <div>
+              <div class="comal-mark"><i></i><span>Nosotros</span></div>
+              <h2>From Sonsonate to Western Ave</h2>
+              <p>Sonsonate is a department in western El Salvador where the pupusa is a daily ritual — masa pressed by hand, filled, and set on a hot comal until the cheese pulls and the edges crisp. Sonsonate Grill carries that table to South Los Angeles.</p>
+              <p>The menu runs the way a Salvadoran kitchen does: desayunos típicos in the morning, antojitos and tamales to start, sopas that simmer all day — de res, de pata, de gallina, and a 7 mares full of the sea — and parrilladas built for families to share.</p>
+              <p>Every pupusa is made to order. That is the whole secret, and it does not travel any other way.</p>
+            </div>
+          </div>
+          <div class="reviews" aria-label="What customers say">
+            <article class="review">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <p>“Food taste like home.”</p>
+              <footer>Xiomara H. — review on Uber Eats</footer>
+            </article>
+            <article class="review">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <p>“Love their pupusas revueltas and sopa de res.”</p>
+              <footer>Anne A. — review on Uber Eats</footer>
+            </article>
+            <article class="review">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <p>“The soups are nourishing to the soul.”</p>
+              <footer>Jenine G. — review on Uber Eats</footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISIT -->
+      <section id="visitanos">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="comal-mark"><i></i><span>Visítanos</span></div>
+            <h2>On Western Ave, in South LA</h2>
+          </div>
+          <div class="visit-grid">
+            <div class="visit-card">
+              <h3>Address</h3>
+              <p class="big">5011 S Western Ave<br />Los Angeles, CA 90062</p>
+              <p>Salvadoran restaurant · dine in or take your order to go.</p>
+              <div class="visit-actions">
+                <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Sonsonate+Grill+5011+S+Western+Ave+Los+Angeles+CA+90062" target="_blank" rel="noopener">Get directions</a>
+              </div>
+            </div>
+            <div class="visit-card">
+              <h3>Order ahead</h3>
+              <p class="big">(323) 296-7470</p>
+              <p>Call the counter, or order right here on the site and watch your order move from the kitchen to the pickup counter.</p>
+              <div class="visit-actions">
+                <a class="btn btn-outline" href="tel:+13232967470">Call the restaurant</a>
+                <a class="btn btn-outline" href="#menu">See the menu</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer-in">
+        <div>
+          <span class="wordmark">Sonsonate Grill<small style="color:var(--hero-ink-2)">Cocina Salvadoreña</small></span>
+          <p style="margin-top:12px">Handmade pupusas, sopas, mariscos y parrilladas — the table of Sonsonate, on Western Ave.</p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <p>5011 S Western Ave<br />Los Angeles, CA 90062<br /><a href="tel:+13232967470">(323) 296-7470</a></p>
+        </div>
+        <div>
+          <h4>Order</h4>
+          <p><a href="#menu">Menu &amp; pickup ordering</a><br /><a href="#" id="footOrders">My Orders</a></p>
+        </div>
+      </div>
+      <div class="wrap foot-note">
+        <span>Menu and prices from the restaurant's own Uber Eats listing for 5011 S Western Ave, checked November 2026. In-store prices may differ.</span>
+        <button class="owner-link" id="ownerSignIn" type="button">Owner Sign-In</button>
+      </div>
+    </footer>
+
+    <!-- CART DRAWER -->
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="cartDrawer" aria-label="Cart and checkout" aria-hidden="true">
+      <div class="drawer-head">
+        <h3 id="cartTitle">Your order</h3>
+        <button class="close-btn" id="cartClose" type="button" aria-label="Close cart">✕</button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot" id="cartFoot"></div>
+    </aside>
+
+    <!-- MY ORDERS DRAWER -->
+    <aside class="drawer" id="ordersDrawer" aria-label="My orders" aria-hidden="true">
+      <div class="drawer-head">
+        <h3>My Orders</h3>
+        <button class="close-btn" id="ordersClose" type="button" aria-label="Close my orders">✕</button>
+      </div>
+      <div class="drawer-body" id="ordersBody"></div>
+    </aside>
+
+    <!-- OWNER SIGN-IN MODAL -->
+    <div class="modal" id="ownerModal" aria-hidden="true">
+      <div class="modal-card">
+        <h3>Owner Sign-In</h3>
+        <p>Enter the owner access code to open the dashboard.</p>
+        <form id="ownerForm">
+          <div class="field">
+            <label for="ownerCode">Access code</label>
+            <input class="code-input" id="ownerCode" type="password" inputmode="numeric" autocomplete="off" maxlength="24" />
+          </div>
+          <p class="form-error" id="ownerError">That code does not match. Try again.</p>
+          <button class="wide-btn" type="submit">Open dashboard</button>
+          <button class="ghost-btn" type="button" id="ownerCancel">Cancel</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- OWNER DASHBOARD -->
+    <div class="dash" id="dashboard" aria-hidden="true">
+      <div class="dash-in">
+        <div class="dash-head">
+          <h2>Owner Dashboard</h2>
+          <button class="icon-btn" id="dashClose" type="button">Close</button>
+        </div>
+        <p style="color:var(--muted);margin:0">Sonsonate Grill · 5011 S Western Ave · orders placed on this site</p>
+        <div class="dash-stats">
+          <div class="stat"><b id="statOrders">0</b><span>Orders this session</span></div>
+          <div class="stat"><b id="statActive">0</b><span>In the kitchen now</span></div>
+          <div class="stat"><b id="statSales">$0.00</b><span>Pickup sales</span></div>
+        </div>
+        <h3 class="sec serif">Incoming orders</h3>
+        <div id="dashOrders"></div>
+        <h3 class="sec serif">Change Owner Access Code</h3>
+        <div class="panel">
+          <form id="changeCodeForm">
+            <div class="field">
+              <label for="currentCode">Current code</label>
+              <input id="currentCode" type="password" inputmode="numeric" autocomplete="off" maxlength="24" />
+            </div>
+            <div class="field">
+              <label for="newCode">New code</label>
+              <input id="newCode" type="password" inputmode="numeric" autocomplete="off" maxlength="24" />
+              <p class="hint">At least 4 characters.</p>
+            </div>
+            <p class="form-error" id="changeError"></p>
+            <p class="ok-msg" id="changeOk">Access code changed.</p>
+            <button class="wide-btn" type="submit">Change code</button>
+          </form>
+          <p class="note">The new code applies for the rest of this visit on this device. The permanent code is set with the full sign-in when the site goes live.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="assets/hero3d.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
