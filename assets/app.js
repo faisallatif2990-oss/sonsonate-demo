@@ -149,6 +149,14 @@
   function $(id) { return document.getElementById(id); }
   function money(n) { return "$" + n.toFixed(2); }
   function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
+  /* One fixed order inside every category: items are listed A–Z
+     (Spanish collation, accents ignored, numbers in natural order),
+     so the menu reads in a single neat sequence top to bottom. */
+  CATS.forEach(function (c) {
+    c.items.sort(function (a, b) {
+      return a[0].localeCompare(b[0], "es", { sensitivity: "base", numeric: true });
+    });
+  });
   var ITEMS = {};
   CATS.forEach(function (c) {
     c.items.forEach(function (it) { ITEMS[slug(it[0])] = { id: slug(it[0]), name: it[0], price: it[1] }; });
@@ -196,9 +204,9 @@
     html += '<ul class="menu-list">';
     c.items.forEach(function (it) {
       var id = slug(it[0]);
-      html += '<li class="menu-item"><div class="mi-main"><span class="mi-name">' + it[0] + "</span>" +
+      html += '<li class="menu-item"><img class="mi-thumb" src="assets/menu/' + id + '.jpg" alt="' + it[0] + '" loading="lazy" onerror="this.classList.add(\'off\')" /><div class="mi-main"><span class="mi-name">' + it[0] + "</span>" +
         (it[2] ? '<div class="mi-desc">' + it[2] + "</div>" : "") +
-        '</div><span class="mi-dots"></span><span class="mi-price">' + money(it[1]) + "</span>" +
+        '</div><span class="mi-price">' + money(it[1]) + "</span>" +
         '<button class="mi-add" type="button" data-add="' + id + '" aria-label="Add ' + it[0] + ' to order">+</button></li>';
     });
     html += "</ul>";
@@ -273,13 +281,18 @@
   scrim.addEventListener("click", closeDrawers);
   $("cartClose").addEventListener("click", closeDrawers);
   $("ordersClose").addEventListener("click", closeDrawers);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeDrawers(); closeModal(); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    closeDrawers(); closeModal();
+    var d = $("dashboard");
+    if (d.classList.contains("on")) { d.classList.remove("on"); d.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+  });
 
   /* ---------------- cart views ---------------- */
   var cartView = "cart"; /* cart | checkout | confirm */
   var lastOrder = null;
 
-  $("cartBtn").addEventListener("click", function () { cartView = cartQty() ? "cart" : "cart"; renderCart(); openDrawer($("cartDrawer")); });
+  $("cartBtn").addEventListener("click", function () { cartView = "cart"; renderCart(); openDrawer($("cartDrawer")); });
 
   function renderCart() {
     var body = $("cartBody"), foot = $("cartFoot"), title = $("cartTitle");
@@ -331,6 +344,9 @@
       '<button class="ghost-btn" type="button" id="backToCart">Back to cart</button>';
     $("backToCart").addEventListener("click", function () { cartView = "cart"; renderCart(); });
     $("placeOrder").addEventListener("click", placeOrder);
+    /* Pressing Enter inside a field must place the order the same way —
+       never submit the form and reload the page (which would lose the cart). */
+    $("coForm").addEventListener("submit", function (e) { e.preventDefault(); placeOrder(); });
   }
 
   function placeOrder() {
